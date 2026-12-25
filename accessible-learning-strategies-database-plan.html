@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Accessible learning strategies database: concept and working plan</title>
+<style>
+  body { font-family: system-ui, -apple-system, "Segoe UI", Arial, sans-serif; font-size: 1.125rem; line-height: 1.6; max-width: 50rem; margin: 0 auto; padding: 1rem; color: #1a1a1a; background: #ffffff; }
+  a { color: #0645ad; }
+  a:focus, a:hover { outline: 3px solid #ffbf47; outline-offset: 2px; }
+  h1, h2, h3 { line-height: 1.25; }
+  table { border-collapse: collapse; width: 100%; margin: 1rem 0; }
+  th, td { border: 1px solid #555; padding: 0.5rem; text-align: left; vertical-align: top; }
+  caption { text-align: left; font-weight: 600; padding-bottom: 0.25rem; }
+  .skip { position: absolute; left: -9999px; }
+  .skip:focus { position: static; }
+  .draft { border-left: 4px solid #555; padding: 0.5rem 1rem; background: #f3f3f3; }
+  @media (prefers-color-scheme: dark) {
+    body { color: #eaeaea; background: #121212; }
+    a { color: #8ab4f8; }
+    th, td { border-color: #aaa; }
+    .draft { background: #1f1f1f; border-color: #aaa; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header>
+  <h1>Accessible learning strategies database: concept and working plan</h1>
+  <p>Working document by Jonathan Sieswerda. Personal project, not connected to any employer. Status: thinking it through, nothing sent yet.</p>
+</header>
+
+<nav aria-label="Table of contents">
+  <h2>Contents</h2>
+  <ol>
+    <li><a href="#idea">The idea</a></li>
+    <li><a href="#need">Why it is needed</a></li>
+    <li><a href="#exists">What already exists</a></li>
+    <li><a href="#gap">The gap this fills</a></li>
+    <li><a href="#principles">Design principles</a></li>
+    <li><a href="#risks">Risks and fixes</a></li>
+    <li><a href="#plan">Plan: three tracks at once</a></li>
+    <li><a href="#entry">Entry template</a></li>
+    <li><a href="#drafts">Draft outreach messages</a></li>
+    <li><a href="#extra">Other things worth considering</a></li>
+    <li><a href="#questions">Open decisions</a></li>
+    <li><a href="#next">Next steps checklist</a></li>
+    <li><a href="#sources">Sources</a></li>
+  </ol>
+</nav>
+
+<main id="main">
+
+<section id="idea">
+<h2>1. The idea</h2>
+<p>A searchable, community-built database of strategies that students with disabilities have actually used to succeed in specific courses and tasks. Students, accommodation offices, and instructors can search by disability or functional need, subject, course type, and task, then read what worked, what did not, and which tools were used.</p>
+<p>Example: a blind student taking computer architecture, and their accommodation office, look up how other students with significant vision loss handled CPU and circuit diagrams, which software they used, and what accommodations were set up. They start from proven approaches instead of inventing something from scratch.</p>
+<p>Key features:</p>
+<ul>
+  <li>Community driven. Students and schools add entries as they finish courses, so it keeps growing.</li>
+  <li>Useful to both students and accommodation offices, so offices can be prepared before the student arrives.</li>
+  <li>Covers all kinds of disabilities.</li>
+  <li>Long term: global, covering post-secondary and possibly K to 12, and extending to work.</li>
+</ul>
+<p>Main goal: get it to exist as fast as possible, whether by building it, partnering, or being adopted by an existing organization.</p>
+</section>
+
+<section id="need">
+<h2>2. Why it is needed</h2>
+<ul>
+  <li>Personal experience: the university accommodation office was willing to help but lacked knowledge of specific needs, so I often had to work out solutions myself for new kinds of coursework.</li>
+  <li>Validation so far: a couple of people working in university accommodation offices have heard the idea and liked it.</li>
+  <li>Earlier research (about two years ago) found many advocacy groups, professional networks, and campus offices, but no single searchable database of course-level and task-level strategies.</li>
+  <li>Practical knowledge currently lives in listservs, forums, and individual offices. It is scattered, hard to search, and gets lost when students graduate or staff leave.</li>
+</ul>
+</section>
+
+<section id="exists">
+<h2>3. What already exists</h2>
+<table>
+  <caption>Closest existing resources</caption>
+  <thead>
+    <tr><th scope="col">Resource</th><th scope="col">What it does</th><th scope="col">Limits compared to this idea</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><a href="https://accesscomputing.uw.edu/knowledge-base/">DO-IT and AccessComputing knowledge bases</a> (University of Washington)</td>
+      <td>Hundreds of case studies, promising practices, and Q and As on accessible technology, computing education, and careers. Searchable, with filters by article type. Accepts outside article submissions by email (accesscomputing@uw.edu).</td>
+      <td>Written and edited by staff, mostly US-focused, grows slowly, organized more by theme than by specific course or task. No direct student contribution.</td>
+    </tr>
+    <tr>
+      <td><a href="https://doit.uw.edu/knowledge-base/robbie-and-a-computer-course-a-case-study-on-computing-access-for-students-who-are-blind/">Example: "Robbie and a Computer Course"</a></td>
+      <td>A blind student in a database course worked with the campus assistive technology specialist to build a keyboard shortcut list, got tips from a blind computer users' listserv, and had assistance for tasks with no keyboard option.</td>
+      <td>Proves the content model works. This is exactly the kind of entry the database would hold, but in much larger numbers.</td>
+    </tr>
+    <tr>
+      <td><a href="https://askjan.org/soar.cfm">JAN SOAR</a> (Job Accommodation Network)</td>
+      <td>Searchable accommodation ideas for work and education settings, filterable by disability, limitation, and work function. Based on more than 250,000 cases JAN has handled.</td>
+      <td>Focused on employment, written by consultants, not community built. Licensing for reuse is unknown, so link to it rather than copy it.</td>
+    </tr>
+    <tr>
+      <td>AHEAD and GUDIN (Global University Disability and Inclusion Network)</td>
+      <td>Professional association and global network for higher education disability services. Shares practices, conferences, and journal publications.</td>
+      <td>Aimed at professionals, not a strategy database. Good channel for reaching accommodation offices worldwide.</td>
+    </tr>
+    <tr>
+      <td>NCCSD (US National Center for College Students with Disabilities)</td>
+      <td>CEDAR database of US disability service office contacts, plus a resource clearinghouse.</td>
+      <td>A directory of offices, not of strategies.</td>
+    </tr>
+    <tr>
+      <td>Inclusion Alberta Inclusive Post-Secondary Education Network</td>
+      <td>More than 20 Alberta institutions sharing approaches for students with intellectual disabilities.</td>
+      <td>Regional and limited to one population, but a useful local model of institutions sharing practice.</td>
+    </tr>
+    <tr>
+      <td>Informal channels (listservs, forums, student groups)</td>
+      <td>Where much of the real, practical knowledge is shared today.</td>
+      <td>Scattered, not structured, hard to search, and lost over time.</td>
+    </tr>
+  </tbody>
+</table>
+</section>
+
+<section id="gap">
+<h2>4. The gap this fills</h2>
+<p>Nothing currently lets someone search for something like "computer architecture, blind, CPU diagrams" and get back specific tools and methods from other students. The missing parts are:</p>
+<ul>
+  <li>Indexing by specific course and task.</li>
+  <li>Continuous contributions from students and schools.</li>
+  <li>Coverage outside the US.</li>
+  <li>A connection from school strategies to the matching workplace strategies.</li>
+</ul>
+</section>
+
+<section id="principles">
+<h2>5. Design principles</h2>
+<ol>
+  <li>Community contributions are not optional. Students and schools write the entries, with a light review step.</li>
+  <li>Index by task first and course second. Course names and codes differ between schools, but tasks are the same everywhere: drawing diagrams, reading math notation, lab work, timed exams, group projects. Task tags also carry over to jobs.</li>
+  <li>Describe functional needs as well as diagnoses, for example "no usable vision" or "screen reader user" as well as "blind." This makes searching more accurate across disability types.</li>
+  <li>Privacy by default. Contributors can stay anonymous, and only broad details are shown (region, not school; year range, not term).</li>
+  <li>Keep entries current. Each one carries a "last confirmed working" date, and readers can mark it as still working or out of date.</li>
+  <li>Accessible from the start. The site, the submission form, and the search must work fully with screen readers, magnification, keyboard only, and voice control.</li>
+  <li>Openly licensed, for example Creative Commons CC BY 4.0, so the content can move to a partner organization without legal trouble.</li>
+  <li>Built for global use but launched small. Language and region fields exist from day one, but the launch is in one region and one subject area.</li>
+</ol>
+</section>
+
+<section id="risks">
+<h2>6. Risks and fixes</h2>
+<table>
+  <caption>Main risks</caption>
+  <thead>
+    <tr><th scope="col">Risk</th><th scope="col">Fix</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Not enough entries. Most searches return nothing, so people stop using it.</td><td>Start narrow (for example, blind and low-vision students in STEM). Seed it with your own strategies and links to existing DO-IT and AccessComputing cases. Expand once that area has enough entries.</td></tr>
+    <tr><td>Few contributions. Students rarely write things up after finishing a course.</td><td>Have accommodation offices collect an entry, with the student's consent, when closing out each accommodation. Keep the form short.</td></tr>
+    <tr><td>Course names do not match between schools.</td><td>Make task tags the main index, with course name and subject area as secondary fields.</td></tr>
+    <tr><td>Privacy. Disability plus course plus school plus year can identify a person.</td><td>Anonymous option, broad details only, and a review before publishing.</td></tr>
+    <tr><td>Out-of-date entries as software changes.</td><td>Last-confirmed date, reader feedback on whether it still works, and flags for old entries.</td></tr>
+    <tr><td>Bad or unsafe advice.</td><td>Review step, a way to report problems, and a note that entries are experiences people have shared, not professional advice.</td></tr>
+    <tr><td>Global scope is too big at launch.</td><td>Launch in one region and plan for other languages and regions later.</td></tr>
+    <tr><td>Waiting on large organizations stalls everything.</td><td>Run the community pilot alongside the pitches (see the plan).</td></tr>
+    <tr><td>Founder burnout. One person cannot run it alone.</td><td>Line up two or three co-maintainers early, ideally including one accommodation office.</td></tr>
+  </tbody>
+</table>
+</section>
+
+<section id="plan">
+<h2>7. Plan: three tracks at once</h2>
+<p>Pitching organizations takes months. Running a small pilot at the same time means you show up with real entries, and the idea survives if they say no.</p>
+
+<h3>Track 1: Pitch AccessComputing (main partner)</h3>
+<ul>
+  <li>Ask them to add course and task tags to their knowledge base.</li>
+  <li>Ask them to accept entries from students and schools, with a light review step.</li>
+  <li>Ask them to host the community version or formally partner with it.</li>
+  <li>Bring evidence: support from accommodation offices, pilot entries, and the gap analysis.</li>
+</ul>
+
+<h3>Track 2: Contact JAN (secondary partner)</h3>
+<ul>
+  <li>Treat JAN as a link partner, not a source to copy. SOAR content is written by their consultants and the licensing is unknown.</li>
+  <li>Ask about linking both ways: database entries point to matching SOAR pages for the workplace version.</li>
+  <li>Ask whether they get questions from students or schools they could send to the database.</li>
+  <li>Contact them after AccessComputing, since school is the core focus.</li>
+</ul>
+
+<h3>Track 3: Small community pilot, starting now</h3>
+<ul>
+  <li>Accessible submission form using the entry template below.</li>
+  <li>Public, searchable list of approved entries. A shared spreadsheet or a GitHub repository is enough at first. Pick whichever is easiest for screen reader users to contribute to.</li>
+  <li>Seed it with your own strategies and links to relevant DO-IT and AccessComputing cases.</li>
+  <li>Ask the two interested accommodation offices to pilot it by collecting one entry per consenting student when an accommodation ends.</li>
+  <li>Lock in the pilot offices before spending time on the website.</li>
+</ul>
+
+<h3>Possible later channels</h3>
+<ul>
+  <li>AHEAD and GUDIN, to reach accommodation offices internationally.</li>
+  <li>Canadian groups such as CAPED (Canadian Association of Postsecondary Education and Disability) and NEADS (National Educational Association of Disabled Students), to recruit offices and student contributors in Canada.</li>
+  <li>Blind and low-vision student communities, such as the National Association of Blind Students and relevant listservs, for the first subject area.</li>
+</ul>
+</section>
+
+<section id="entry">
+<h2>8. Entry template (submission form fields)</h2>
+<table>
+  <caption>Proposed fields</caption>
+  <thead>
+    <tr><th scope="col">Field</th><th scope="col">Type</th><th scope="col">Notes</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Disability or condition</td><td>Choose from list, can pick more than one</td><td>Optional if functional need is filled in</td></tr>
+    <tr><td>Functional need</td><td>Choose from list plus free text</td><td>For example: no usable vision, screen reader user, limited hand use, processing speed</td></tr>
+    <tr><td>Assistive technology used</td><td>Free text</td><td>For example: screen reader, braille display, magnification</td></tr>
+    <tr><td>Education level</td><td>Choose from list</td><td>K to 12, college, university undergraduate, graduate, workplace training</td></tr>
+    <tr><td>Subject area</td><td>Choose from list</td><td>For example: computer engineering, chemistry, music</td></tr>
+    <tr><td>Course name (optional)</td><td>Free text</td><td>Course title as the school lists it</td></tr>
+    <tr><td>Task or barrier</td><td>Choose from list plus free text</td><td>Main index. For example: creating diagrams, reading diagrams, math notation, lab work, timed exams</td></tr>
+    <tr><td>What I did</td><td>Long text</td><td>Strategy, steps, workflow</td></tr>
+    <tr><td>Tools and software</td><td>Free text</td><td>Names and versions</td></tr>
+    <tr><td>Accommodations used</td><td>Free text</td><td>For example: extra time, alternative format, assistant, adapted assignment</td></tr>
+    <tr><td>What worked</td><td>Long text</td><td></td></tr>
+    <tr><td>What did not work</td><td>Long text</td><td>Often just as useful as what worked</td></tr>
+    <tr><td>Tips for accommodation offices or instructors</td><td>Long text</td><td></td></tr>
+    <tr><td>Region and language</td><td>Choose from list</td><td>Country or province, not school</td></tr>
+    <tr><td>Year range</td><td>Choose from list</td><td>For example: 2024 to 2026</td></tr>
+    <tr><td>Submitted by</td><td>Choose from list</td><td>Student, accommodation office, instructor, other</td></tr>
+    <tr><td>Anonymity and consent</td><td>Checkboxes</td><td>Agree to publish, choose to stay anonymous, agree to open license</td></tr>
+    <tr><td>Contact for follow-up (optional, not published)</td><td>Email</td><td>So readers can ask questions through a moderator</td></tr>
+  </tbody>
+</table>
+<p>Fields added by the system: last confirmed working date, reader feedback count, and review status.</p>
+</section>
+
+<section id="drafts">
+<h2>9. Draft outreach messages</h2>
+<p>Starting points only. Fill in the bracketed parts before sending.</p>
+
+<h3>To AccessComputing (accesscomputing@uw.edu)</h3>
+<div class="draft">
+<p>Subject: Proposal: student-contributed, course- and task-level strategies for the knowledge base</p>
+<p>Hello,</p>
+<p>I'm a blind university student [or graduate] and I work in digital accessibility. During my degree, my accommodation office was willing to help but had little experience with the kinds of courses I took, such as [computer architecture]. I often had to invent my own approaches, like [how I made or read CPU diagrams].</p>
+<p>Your knowledge base, including case studies like "Robbie and a Computer Course," is the closest thing I've found to what I wished I'd had. I'd like to propose extending it in two ways:</p>
+<ol>
+  <li>Tag entries by specific course type and task (for example, "creating circuit diagrams" or "reading math notation") so students and accommodation offices can search for situations like their own.</li>
+  <li>Accept short, structured entries submitted directly by students and accommodation offices, with a light review step, so the collection grows every term.</li>
+</ol>
+<p>[Number] accommodation offices have expressed interest in contributing, and I've drafted an entry template. I'd welcome a short call to discuss whether this fits with AccessComputing, either hosted by you or as a partner project that links to your content.</p>
+<p>Thank you,<br>Jonathan Sieswerda<br>[personal email]</p>
+</div>
+
+<h3>To JAN</h3>
+<div class="draft">
+<p>Subject: Linking student learning strategies with SOAR</p>
+<p>Hello,</p>
+<p>I'm starting a community-built database of strategies that students with disabilities have used in specific courses and tasks, such as a blind student creating CPU diagrams. Many of these tasks carry over to the workplace, where SOAR is the go-to resource.</p>
+<p>Would JAN be open to linking between the two, for example entries pointing to matching SOAR pages for the workplace version? I'd also like to know whether you get questions from students or schools that a resource like this could help with.</p>
+<p>Thank you,<br>Jonathan Sieswerda<br>[personal email]</p>
+</div>
+</section>
+
+<section id="extra">
+<h2>10. Other things worth considering</h2>
+<ul>
+  <li>Name. Some ideas: Been There, Access Paths, Strategy Exchange, Learning Access Commons. Check that the domain name and a GitHub organization name are available.</li>
+  <li>Ownership. If you build independently, consider a simple governance note now: who reviews entries, who holds the data, and what happens if you step away. This makes a later handover to AccessComputing or another organization easy.</li>
+  <li>Avoid the idea becoming tied to an employer. Use personal accounts, personal email, and personal time to keep it independent.</li>
+  <li>Measuring success: number of entries, number of contributing offices, how many searches return at least one result, and stories from offices that prepared ahead using it.</li>
+  <li>Data portability. Store entries in a simple open format (spreadsheet or CSV, or JSON) so they can move to any platform or partner.</li>
+  <li>AI search later. Once there is enough content, natural language search ("I'm blind and taking organic chemistry, how do people handle molecule drawings") could be added on top, but only after there are enough entries.</li>
+  <li>Extending to work. Task tags let a student's strategy for "creating technical diagrams" also match people facing the same task at work, which is where the JAN link fits.</li>
+  <li>Funding (only if needed): student project grants, accessibility foundations, or a host organization's existing funding. The pilot can run for free.</li>
+</ul>
+</section>
+
+<section id="questions">
+<h2>11. Open decisions</h2>
+<ol>
+  <li>Working name.</li>
+  <li>Whether the two interested accommodation contacts can be named, or described in general terms (for example, "two Canadian university accommodation offices").</li>
+  <li>Personal framing for the pitch: blind student and accessibility professional, with no employer mention.</li>
+  <li>Pilot platform: shared spreadsheet, GitHub repository, or a simple form plus a list.</li>
+  <li>First subject area and disability focus for the pilot.</li>
+  <li>Whether to recruit co-maintainers before or after contacting AccessComputing.</li>
+</ol>
+</section>
+
+<section id="next">
+<h2>12. Next steps checklist</h2>
+<ol>
+  <li>Make the open decisions above.</li>
+  <li>Contact the two accommodation contacts again and ask whether they would pilot it and be cited as supporters.</li>
+  <li>Write 3 to 5 seed entries from your own courses using the template.</li>
+  <li>Set up the pilot form and public list, and test them with a screen reader and magnification.</li>
+  <li>Send the AccessComputing pitch, with the template and seed entries attached.</li>
+  <li>Send the JAN message.</li>
+  <li>Review in about two months: entry count, how responsive partners have been, and whether to expand or hand off.</li>
+</ol>
+</section>
+
+<section id="sources">
+<h2>13. Sources</h2>
+<ul>
+  <li><a href="https://accesscomputing.uw.edu/knowledge-base/">AccessComputing knowledge base</a></li>
+  <li><a href="https://doit-dev.s.uw.edu/accesscomputing/accesscsforall/knowledge-base">AccessCSforAll knowledge base (contribution information)</a></li>
+  <li><a href="https://doit.uw.edu/knowledge-base/robbie-and-a-computer-course-a-case-study-on-computing-access-for-students-who-are-blind/">DO-IT: Robbie and a Computer Course case study</a></li>
+  <li><a href="https://askjan.org/soar.cfm">JAN Searchable Online Accommodation Resource (SOAR)</a></li>
+  <li><a href="https://www.dol.gov/general/faq/disability-resources">US Department of Labor: disability resources FAQ (SOAR case count)</a></li>
+  <li><a href="https://www.ahead.org/about-ahead/gudin">AHEAD: Global University Disability and Inclusion Network (GUDIN)</a></li>
+  <li><a href="https://www.unesco.org/en/articles/breaking-barriers-higher-education-and-students-disabilities">UNESCO: Breaking barriers in higher education for and with students with disabilities</a></li>
+  <li>Earlier personal research report: "Global Resources for Disability Accommodation in Post-Secondary Education" (about two years old)</li>
+</ul>
+</section>
+
+</main>
+</body>
+</html>
